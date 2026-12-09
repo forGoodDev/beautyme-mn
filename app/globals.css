@@ -1,0 +1,185 @@
+:root,
+[data-theme="day"] {
+  /* Sampled from BeautyMe's official rose-petal glow logo */
+  --bg: #f5e7ef;
+  --bg-elevated: #edd9e5;
+  --surface: #faf0f5;
+  --surface-strong: #f0dfe9;
+  --ink: #271320;
+  --ink-muted: #6e4e62;
+  --accent: #d42a76;
+  --accent-bright: #ec4899;
+  --accent-soft: rgba(212, 42, 118, 0.12);
+  --holiday-gold: #b87c2a;
+  --open-green: #16794f;
+  --border: rgba(39, 19, 32, 0.12);
+  --border-strong: rgba(212, 42, 118, 0.34);
+  --glass: rgba(250, 240, 245, 0.88);
+  --shadow: 0 22px 52px -24px rgba(82, 18, 54, 0.24);
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #150a12;
+  --bg-elevated: #20101c;
+  --surface: #281423;
+  --surface-strong: #351b2f;
+  --ink: #fcedf5;
+  --ink-muted: #d1b2c4;
+  --accent: #ff5ca8;
+  --accent-bright: #ff82be;
+  --accent-soft: rgba(255, 92, 168, 0.16);
+  --holiday-gold: #f0b865;
+  --open-green: #38c78b;
+  --border: rgba(252, 237, 245, 0.12);
+  --border-strong: rgba(255, 92, 168, 0.42);
+  --glass: rgba(21, 10, 18, 0.9);
+  --shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Onest Variable", "Onest", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-only {
+    display: inline-flex;
+  }
+}
+
+/* Festive Rose-Velvet Holiday Hero */
+.beautyme-hero {
+  background:
+    radial-gradient(circle at 82% 22%, rgba(236, 72, 153, 0.32), transparent 46%),
+    radial-gradient(circle at 14% 85%, rgba(240, 184, 101, 0.22), transparent 44%),
+    linear-gradient(145deg, #240c1b 0%, #441533 52%, #2c0f22 100%);
+  color: #fff4fa;
+  border-bottom: 1px solid rgba(255, 130, 190, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-frame-wrap {
+  perspective: 1100px;
+}
+
+.hero-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 210, 232, 0.34);
+  box-shadow: 0 28px 60px -22px rgba(15, 4, 12, 0.68);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee 26s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Cards */
+.beauty-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.beauty-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.btn-rose {
+  background: linear-gradient(135deg, #d42a76, #ec4899);
+  color: #fff7fb;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.btn-rose:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -10px rgba(212, 42, 118, 0.55);
+  filter: brightness(1.06);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none !important; }
+  .hero-frame,
+  .beauty-card,
+  .btn-rose,
+  .btn-outline {
+    transition: none !important;
+    transform: none !important;
+  }
+}
